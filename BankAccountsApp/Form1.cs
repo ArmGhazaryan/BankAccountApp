@@ -2,33 +2,73 @@ namespace BankAccountsApp
 {
     public partial class Form1 : Form
     {
+        List<BankAccount> BankAccounts = new List<BankAccount>();
         public Form1()
         {
             InitializeComponent();
+        }
 
-            BankAccount bankAccount = new BankAccount();
-            bankAccount.Owner = "Arman Ghazaryan";
-            bankAccount.AccountNumber = Guid.NewGuid();
-            bankAccount.Balance = 1000m;
+        private void CreateAccountBTN_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrEmpty(OwnerTxt.Text))
+            {
+                MessageBox.Show("Please enter the account owner's name.");
+                return;
+            }
 
-            BankAccount bankAccount2 = new BankAccount();
-            bankAccount2.Owner = "Anna Ghazaryan";
-            bankAccount2.AccountNumber = Guid.NewGuid();
-            bankAccount2.Balance = 12500m;
+            BankAccount bankAccount = new BankAccount(OwnerTxt.Text);
+            BankAccounts.Add(bankAccount);
 
+            RefreshGrid();
+            OwnerTxt.Text = string.Empty;
+        }
 
-            BankAccount bankAccount3 = new BankAccount();
-            bankAccount3.Owner = "Aro Ghazaryan";
-            bankAccount3.AccountNumber = Guid.NewGuid();
-            bankAccount3.Balance = 1500m;
+        private void RefreshGrid()
+        {
+            BankAccountGrid.DataSource = null;
+            BankAccountGrid.DataSource = BankAccounts;
+        }
 
-            List<BankAccount> bankAccounts = new List<BankAccount>();
-            bankAccounts.Add(bankAccount);
-            bankAccounts.Add(bankAccount2);
-            bankAccounts.Add(bankAccount3);
+        private void DepositBTN_Click(object sender, EventArgs e)
+        {
+            if (BankAccountGrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an account and the amount to deposit into.");
+                return;
+            } else if (BankAccountGrid.SelectedRows.Count == 1) {
+                var selectedBankAccount = BankAccountGrid.SelectedRows[0].DataBoundItem as BankAccount;
+                if (selectedBankAccount == null)
+                {
+                    MessageBox.Show("Selected row does not contain a BankAccount.");
+                    return;
+                }
 
-            BankAccountGrid.DataSource = bankAccounts;
+                string message = selectedBankAccount.Deposit(numericUpDown1.Value);
+                RefreshGrid();
+                numericUpDown1.Value = 0;
+                MessageBox.Show(message);
+            }
+        }
 
+        private void WithdrawBTN_Click(object sender, EventArgs e)
+        {
+            if (BankAccountGrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select an account and the amount to withdraw into.");
+                return;
+            } else if(BankAccountGrid.SelectedRows.Count == 1) {
+                var selectedBankAccount = BankAccountGrid.SelectedRows[0].DataBoundItem as BankAccount;
+                if (selectedBankAccount == null)
+                {
+                    MessageBox.Show("Selected row does not contain a BankAccount.");
+                    return;
+                }
+
+                string message = selectedBankAccount.Withdraw(numericUpDown1.Value);
+                    RefreshGrid();
+                    numericUpDown1.Value = 0;
+                    MessageBox.Show(message);
+            }
         }
     }
 }

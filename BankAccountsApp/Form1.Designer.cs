@@ -30,7 +30,7 @@
         {
             label1 = new Label();
             label2 = new Label();
-            textBox1 = new TextBox();
+            OwnerTxt = new TextBox();
             numericUpDown1 = new NumericUpDown();
             CreateAccountBTN = new Button();
             BankAccountGrid = new DataGridView();
@@ -60,18 +60,20 @@
             label2.TabIndex = 1;
             label2.Text = "Amount:";
             // 
-            // textBox1
+            // OwnerTxt
             // 
-            textBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox1.Location = new Point(156, 31);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(156, 25);
-            textBox1.TabIndex = 2;
+            OwnerTxt.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            OwnerTxt.Location = new Point(156, 31);
+            OwnerTxt.Name = "OwnerTxt";
+            OwnerTxt.Size = new Size(156, 25);
+            OwnerTxt.TabIndex = 2;
             // 
             // numericUpDown1
             // 
             numericUpDown1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             numericUpDown1.Location = new Point(169, 286);
+            numericUpDown1.Maximum = new decimal(new int[] { 9999999, 0, 0, 0 });
+            numericUpDown1.Minimum = new decimal(new int[] { 9999999, 0, 0, int.MinValue });
             numericUpDown1.Name = "numericUpDown1";
             numericUpDown1.Size = new Size(143, 25);
             numericUpDown1.TabIndex = 3;
@@ -85,6 +87,7 @@
             CreateAccountBTN.TabIndex = 4;
             CreateAccountBTN.Text = "Create Account";
             CreateAccountBTN.UseVisualStyleBackColor = false;
+            CreateAccountBTN.Click += CreateAccountBTN_Click;
             // 
             // BankAccountGrid
             // 
@@ -104,6 +107,7 @@
             DepositBTN.TabIndex = 6;
             DepositBTN.Text = "Deposit";
             DepositBTN.UseVisualStyleBackColor = false;
+            DepositBTN.Click += DepositBTN_Click;
             // 
             // WithdrawBTN
             // 
@@ -114,6 +118,7 @@
             WithdrawBTN.TabIndex = 7;
             WithdrawBTN.Text = "Withdraw";
             WithdrawBTN.UseVisualStyleBackColor = false;
+            WithdrawBTN.Click += WithdrawBTN_Click;
             // 
             // Form1
             // 
@@ -125,7 +130,7 @@
             Controls.Add(BankAccountGrid);
             Controls.Add(CreateAccountBTN);
             Controls.Add(numericUpDown1);
-            Controls.Add(textBox1);
+            Controls.Add(OwnerTxt);
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "Form1";
@@ -140,7 +145,7 @@
 
         private Label label1;
         private Label label2;
-        private TextBox textBox1;
+        private TextBox OwnerTxt;
         private NumericUpDown numericUpDown1;
         private Button CreateAccountBTN;
         private DataGridView BankAccountGrid;
