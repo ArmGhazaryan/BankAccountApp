@@ -16,11 +16,20 @@ namespace BankAccountsApp
                 return;
             }
 
-            BankAccount bankAccount = new BankAccount(OwnerTxt.Text);
-            BankAccounts.Add(bankAccount);
+            if (IntRateNum.Value > 0)
+            {
+                BankAccounts.Add(new SavingsAccount(OwnerTxt.Text, IntRateNum.Value));
+            }
+            else
+            {
+                BankAccounts.Add(new BankAccount(OwnerTxt.Text));
+            }
+
+                
 
             RefreshGrid();
             OwnerTxt.Text = string.Empty;
+            IntRateNum.Value = 0;
         }
 
         private void RefreshGrid()

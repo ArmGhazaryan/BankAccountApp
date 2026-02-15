@@ -36,8 +36,11 @@
             BankAccountGrid = new DataGridView();
             DepositBTN = new Button();
             WithdrawBTN = new Button();
+            IntRate = new Label();
+            IntRateNum = new NumericUpDown();
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)BankAccountGrid).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)IntRateNum).BeginInit();
             SuspendLayout();
             // 
             // label1
@@ -81,7 +84,7 @@
             // CreateAccountBTN
             // 
             CreateAccountBTN.BackColor = SystemColors.ActiveBorder;
-            CreateAccountBTN.Location = new Point(156, 71);
+            CreateAccountBTN.Location = new Point(156, 127);
             CreateAccountBTN.Name = "CreateAccountBTN";
             CreateAccountBTN.Size = new Size(157, 38);
             CreateAccountBTN.TabIndex = 4;
@@ -120,11 +123,31 @@
             WithdrawBTN.UseVisualStyleBackColor = false;
             WithdrawBTN.Click += WithdrawBTN_Click;
             // 
+            // IntRate
+            // 
+            IntRate.AutoSize = true;
+            IntRate.Font = new Font("Segoe UI", 15.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            IntRate.Location = new Point(51, 74);
+            IntRate.Name = "IntRate";
+            IntRate.Size = new Size(160, 30);
+            IntRate.TabIndex = 8;
+            IntRate.Text = "Interest Rate(%)";
+            // 
+            // IntRateNum
+            // 
+            IntRateNum.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            IntRateNum.Location = new Point(217, 79);
+            IntRateNum.Name = "IntRateNum";
+            IntRateNum.Size = new Size(95, 25);
+            IntRateNum.TabIndex = 9;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1124, 450);
+            Controls.Add(IntRateNum);
+            Controls.Add(IntRate);
             Controls.Add(WithdrawBTN);
             Controls.Add(DepositBTN);
             Controls.Add(BankAccountGrid);
@@ -137,6 +160,7 @@
             Text = "Form1";
             ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
             ((System.ComponentModel.ISupportInitialize)BankAccountGrid).EndInit();
+            ((System.ComponentModel.ISupportInitialize)IntRateNum).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -151,5 +175,7 @@
         private DataGridView BankAccountGrid;
         private Button DepositBTN;
         private Button WithdrawBTN;
+        private Label IntRate;
+        private NumericUpDown IntRateNum;
     }
 }
